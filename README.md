@@ -20,14 +20,6 @@ Load the pretrained BLIP image-captioning model and its processor. The uploaded 
 Create a Gradio interface with an image-upload component and a text output component. When the user uploads an image, the BLIP model generates a caption, which is displayed in the output box.
 
 ### PROGRAM:
-```
-!pip install -q gradio google-genai pillow
-```
-```
-import os
-from PIL import Image
-import gradio as gr
-from google import genai
 
 ```
 
@@ -52,3 +44,41 @@ def captioner(image):
 
 
         return response.text
+
+    except Exception as e:
+        return f"Error: {str(e)}"
+
+```
+
+```
+gr.close_all()
+
+demo = gr.Interface(
+    fn=captioner,
+    inputs=gr.Image(
+        label="Upload image",
+        type="pil"
+    ),
+    outputs=gr.Textbox(
+        label="Caption",
+        lines=3
+    ),
+    title="Image Captioning with Gemini",
+    description="Upload an image to generate a descriptive caption using Gemini 2.5 Flash.",
+    flagging_mode="never"
+)
+```
+```
+demo.launch()
+```
+
+
+### OUTPUT:
+<img width="1070" height="599" alt="image" src="https://github.com/user-attachments/assets/2f788f34-fecf-4fcf-b16c-dc13ac0d26b8" />
+
+
+### RESULT:
+The prototype image-captioning application was successfully developed using the BLIP pretrained model and Gradio framework. The application accepts an image through the Gradio interface and automatically generates a meaningful textual caption. Thus, the proposed system provides a simple and interactive solution for demonstrating AI-based image captioning.
+
+
+
